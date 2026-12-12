@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="HenLu Software — criação de aplicativos Android com carinho, qualidade e respeito à privacidade." />
+  <meta name="referrer" content="no-referrer" />
+  <!--
+    Segurança por desenho: página 100% estática.
+    Sem login, sem cadastro, sem formulários, sem coleta de dados,
+    sem trackers e sem recursos de terceiros. A CSP abaixo bloqueia
+    qualquer carregamento externo, objetos incorporados e envio de formulários.
+
+    Auditoria de segurança rigorosa em 12/12/2026, antes de ir ao ar
+    (teste controlado de ataque): nenhum vetor encontrado.
+    Verificado: sem eval/Function, sem innerHTML/document.write, sem
+    manipuladores inline (on*=), sem URLs javascript:, sem fetch/XHR/
+    WebSocket/sendBeacon, sem localStorage/sessionStorage/cookies/
+    IndexedDB, sem formulários/campos/iframes/objetos, sem leitura de
+    parâmetros da URL, sem links externos (só âncoras internas) e sem
+    nenhuma requisição de rede. O único script só usa textContent
+    (ano atual e abrir/fechar o menu do celular).
+    Reforço aplicado nesta auditoria: cada diretiva da CSP fechada
+    explicitamente (connect/frame/worker/manifest/media em 'none' e
+    font-src em 'none', pois não há fontes externas), sem depender
+    apenas do default-src. 'unsafe-inline' permanece só para o único
+    bloco de estilo e o único script embutidos desta página; como não
+    existe nenhum ponto de injeção, não há como um invasor explorá-lo.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <link rel="icon" href="data:," />
+  <title>HenLu Software — Aplicativos Android com carinho e qualidade</title>
+  <style>
+    :root{
+      --bg:#10131C;
+      --bg-2:#0C0F16;
+      --surface:#252B3A;
+      --surface-2:#2D3448;
+      --line:rgba(196,181,253,.14);
+      --text:#FFFFFF;
+      --muted:#C6CBD9;
+      --soft:#98A1B5;
+      --accent:#8B5CF6;
+      --accent-2:#C4B5FD;
+      --lilac:#A78BFA;
+      --lilac-2:#E9E4FF;
+      --radius:22px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(900px 520px at 85% -5%, rgba(139,92,246,.20), transparent 60%),
+        radial-gradient(760px 480px at -10% 22%, rgba(167,139,250,.13), transparent 58%),
+        linear-gradient(180deg,var(--bg),var(--bg-2) 45%,var(--bg));
+      color:var(--text);
+      font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.65;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:10px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+
+    /* Navegação */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(16,19,28,.86);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.01em;min-height:44px}
+    .brand-mark{
+      width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+      background:linear-gradient(145deg,var(--accent),#6D28D9 55%,var(--lilac));
+      color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;font-weight:700;
+      box-shadow:0 10px 28px rgba(139,92,246,.28);
+    }
+    .brand small{display:block;font-weight:600;color:var(--accent-2);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.2}
+    .brand-name{line-height:1.15;font-size:1.02rem}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+    .nav-links a{
+      display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:999px;
+      text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;
+    }
+    .nav-links a:hover{color:var(--text);background:rgba(196,181,253,.10)}
+    .menu-btn{
+      display:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;
+      background:var(--surface);color:var(--text);font-size:1.25rem;cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{padding:72px 0 64px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+    .kicker{
+      display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(167,139,250,.35);
+      border-radius:999px;color:var(--lilac-2);background:rgba(167,139,250,.08);font-size:.86rem;font-weight:700;
+    }
+    .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(139,92,246,.16)}
+    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.12;margin:0}
+    h1{font-size:clamp(2.45rem,6vw,4.35rem);margin-top:22px;letter-spacing:-.01em}
+    h1 .grad{
+      background:linear-gradient(92deg,var(--accent-2),var(--accent) 45%,var(--lilac));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .lead{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--muted);max-width:36rem;margin:22px 0 0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;
+      border-radius:999px;text-decoration:none;font-weight:800;border:1px solid transparent;
+    }
+    .btn-primary{background:linear-gradient(92deg,var(--accent),#6D28D9);color:#fff;box-shadow:0 14px 34px rgba(139,92,246,.30)}
+    .btn-primary:hover{filter:brightness(1.07)}
+    .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+    .btn-ghost:hover{border-color:rgba(196,181,253,.45)}
+    .hero-note{margin-top:20px;color:var(--soft);font-size:.94rem;display:flex;gap:9px;align-items:flex-start}
+    .hero-note svg{flex:0 0 auto;margin-top:3px}
+
+    /* Ilustração abstrata de celular (sem pessoas, só formas) */
+    .phone-stage{position:relative;display:grid;place-items:center;min-height:520px}
+    .phone-stage::before{
+      content:"";position:absolute;width:min(430px,88vw);aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle,rgba(139,92,246,.26),rgba(167,139,250,.10) 55%,transparent 70%);
+    }
+    .phone{
+      position:relative;width:min(285px,76vw);aspect-ratio:9/18.6;border-radius:42px;padding:13px;
+      background:linear-gradient(160deg,#333B52,#141824 60%);
+      border:1px solid rgba(196,181,253,.28);
+      box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);
+      transform:rotate(-3deg);
+    }
+    .screen{
+      height:100%;border-radius:32px;overflow:hidden;padding:24px 20px;
+      background:
+        radial-gradient(220px 180px at 85% 0%,rgba(139,92,246,.38),transparent 65%),
+        radial-gradient(200px 200px at 0% 88%,rgba(167,139,250,.26),transparent 65%),
+        linear-gradient(180deg,#1D2233,#0C0F16);
+      display:flex;flex-direction:column;gap:15px;
+    }
+    .notch{width:84px;height:7px;border-radius:99px;background:rgba(0,0,0,.55);margin:0 auto 4px}
+    .screen-brand{font-family:Georgia,serif;font-size:1.28rem;font-weight:700;text-align:center}
+    .screen-brand span{color:var(--accent-2)}
+    .screen-sub{text-align:center;color:var(--muted);font-size:.78rem;margin-top:-9px}
+    .heart{
+      width:76px;height:76px;margin:8px auto 2px;border-radius:24px;display:grid;place-items:center;
+      background:linear-gradient(145deg,rgba(139,92,246,.28),rgba(167,139,250,.18));
+      border:1px solid rgba(196,181,253,.35);
+    }
+    .ui-card{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:16px;padding:13px 14px}
+    .ui-line{height:9px;border-radius:99px;background:rgba(255,255,255,.30)}
+    .ui-line.short{width:58%;margin-top:9px;background:rgba(196,181,253,.45)}
+    .ui-line.lilac{width:76%;background:rgba(167,139,250,.55)}
+    .ui-row{display:flex;gap:10px}
+    .ui-dot{width:34px;height:34px;border-radius:11px;flex:0 0 auto}
+    .ui-dot.accent{background:linear-gradient(145deg,var(--accent),#6D28D9)}
+    .ui-dot.lilac{background:linear-gradient(145deg,var(--lilac),#7C3AED)}
+    .ui-pill{
+      margin-top:auto;text-align:center;padding:12px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff;
+      background:linear-gradient(92deg,var(--accent),#6D28D9);
+    }
+    .chip{
+      position:absolute;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;
+      background:rgba(37,43,58,.92);border:1px solid var(--line);font-weight:700;font-size:.9rem;
+      box-shadow:0 16px 38px rgba(0,0,0,.4);white-space:nowrap;
+    }
+    .chip svg{flex:0 0 auto}
+    .chip-a{top:14px;left:0}
+    .chip-b{bottom:128px;right:0}
+    .chip-c{bottom:0;left:18px}
+
+    /* Seções */
+    section{padding:74px 0;scroll-margin-top:76px}
+    .hero{scroll-margin-top:76px}
+    section + section{border-top:1px solid rgba(196,181,253,.07)}
+    .section-head{max-width:44rem;margin-bottom:40px}
+    .section-tag{color:var(--accent-2);font-weight:800;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+    h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+    .section-head p{color:var(--muted);margin:16px 0 0;font-size:1.05rem}
+
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+    .about-grid p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+    .about-grid p strong{color:var(--text)}
+    .quote-card{
+      border:1px solid rgba(167,139,250,.30);border-radius:var(--radius);padding:30px;
+      background:linear-gradient(155deg,rgba(167,139,250,.10),rgba(139,92,246,.07) 60%,rgba(255,255,255,.02));
+    }
+    .quote-card blockquote{
+      margin:0;font-family:Georgia,serif;font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.4;font-style:italic;
+    }
+    .quote-card figcaption{margin-top:18px;color:var(--accent-2);font-weight:700}
+
+    /* Serviços em linhas numeradas */
+    .services{border-top:1px solid var(--line)}
+    .service{
+      display:grid;grid-template-columns:74px 1fr 1.15fr;gap:26px;align-items:start;
+      padding:30px 6px;border-bottom:1px solid var(--line);
+    }
+    .service-num{
+      font-family:Georgia,serif;font-size:1.5rem;color:var(--lilac);
+      width:56px;height:56px;border:1px solid rgba(167,139,250,.35);border-radius:50%;
+      display:grid;place-items:center;background:rgba(167,139,250,.06);
+    }
+    .service h3{margin:6px 0 0;font-size:1.28rem;line-height:1.3}
+    .service p{margin:6px 0 0;color:var(--muted)}
+
+    /* Processo */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+    .step{
+      border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface);
+    }
+    .step .step-label{color:var(--lilac);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+    .step h3{margin:10px 0 8px;font-size:1.18rem}
+    .step p{margin:0;color:var(--muted);font-size:.98rem}
+
+    /* Pessoas */
+    .people{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .person{
+      border:1px solid var(--line);border-radius:26px;padding:34px 30px;background:var(--surface);
+      position:relative;overflow:hidden;
+    }
+    .person::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--accent),var(--lilac))}
+    .monogram{
+      width:72px;height:72px;border-radius:22px;display:grid;place-items:center;
+      font-family:Georgia,serif;font-size:1.55rem;font-weight:700;color:#fff;
+      background:linear-gradient(145deg,var(--accent),#6D28D9 60%,#3F2D73);
+      box-shadow:0 14px 32px rgba(139,92,246,.25);
+    }
+    .person.lilac .monogram{background:linear-gradient(145deg,var(--lilac),#7C5CD6 60%,#4C3A8A);box-shadow:0 14px 32px rgba(167,139,250,.22)}
+    .person h3{margin:22px 0 6px;font-size:1.38rem;line-height:1.3}
+    .person .role{margin:0;color:var(--accent-2);font-weight:800}
+    .person.lilac .role{color:var(--lilac-2)}
+    .person .bio{margin:16px 0 0;color:var(--muted)}
+
+    /* Segurança / compromisso */
+    .pledges{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .pledge{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.025)}
+    .pledge .icon{
+      width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+      background:rgba(139,92,246,.12);border:1px solid rgba(196,181,253,.28);
+    }
+    .pledge h3{margin:0 0 8px;font-size:1.12rem}
+    .pledge p{margin:0;color:var(--muted);font-size:.98rem}
+
+    /* Contato */
+    .contact-card{
+      text-align:center;border:1px solid rgba(196,181,253,.30);border-radius:30px;
+      padding:clamp(36px,6vw,60px) clamp(22px,6vw,64px);
+      background:
+        radial-gradient(520px 260px at 50% -10%,rgba(139,92,246,.22),transparent 65%),
+        linear-gradient(180deg,var(--surface-2),var(--surface));
+    }
+    .contact-card h2{margin-bottom:16px}
+    .contact-card p{color:var(--muted);max-width:36rem;margin:0 auto;font-size:1.05rem}
+    .soon{
+      display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:10px 20px;border-radius:999px;
+      border:1px dashed rgba(167,139,250,.55);color:var(--lilac-2);font-weight:800;background:rgba(167,139,250,.07);
+    }
+
+    footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--soft)}
+    .footer-row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+    .footer-brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800}
+    footer p{margin:0;font-size:.94rem}
+
+    /* Conteúdo sempre visível: nada depende de animação para aparecer. */
+    .reveal{opacity:1;transform:none}
+
+    @media (max-width:900px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .phone-stage{min-height:500px;margin-top:8px}
+      .service{grid-template-columns:60px 1fr}
+      .service p{grid-column:2}
+      .steps,.pledges{grid-template-columns:1fr}
+      .people{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .menu-btn{display:grid;place-items:center}
+      .nav-links{
+        display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+        padding:12px 20px 18px;background:rgba(16,19,28,.97);border-bottom:1px solid var(--line);
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 14px;font-size:1rem}
+      .hero{padding:48px 0 44px}
+      section{padding:54px 0}
+      .chip-a{left:0;top:2px}
+      .chip-b{right:0;bottom:132px}
+      .chip-c{left:4px;bottom:4px}
+      .phone-stage{min-height:480px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
+      .phone{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="HenLu Software — voltar ao início">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">HenLu Software<small>Aplicativos Android</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#o-que-fazemos">O que fazemos</a></li>
+          <li><a href="#quem-faz">Quem faz</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Início -->
+    <div class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">HenLu Software</span>
+          <h1>Aplicativos Android feitos com <span class="grad">carinho, qualidade</span> e coração.</h1>
+          <p class="lead">Criamos aplicativos sob medida, bonitos de ver e gostosos de usar — pensando em cada detalhe, de cada tela ao jeitinho que o app abraça quem usa.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quem-somos">Conhecer a HenLu</a>
+            <a class="btn btn-ghost" href="#o-que-fazemos">O que fazemos</a>
+          </div>
+          <p class="hero-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Respeito à privacidade desde o primeiro desenho: nada de coletar o que não precisa.</span>
+          </p>
+        </div>
+
+        <div class="phone-stage" aria-hidden="true">
+          <div class="phone">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="screen-brand">Hen<span>Lu</span></div>
+              <div class="screen-sub">software com coração</div>
+              <div class="heart">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
+              </div>
+              <div class="ui-card">
+                <div class="ui-line lilac"></div>
+                <div class="ui-line short"></div>
+              </div>
+              <div class="ui-row">
+                <div class="ui-dot accent"></div>
+                <div class="ui-card" style="flex:1"><div class="ui-line"></div><div class="ui-line short"></div></div>
+              </div>
+              <div class="ui-row">
+                <div class="ui-dot lilac"></div>
+                <div class="ui-card" style="flex:1"><div class="ui-line"></div><div class="ui-line short"></div></div>
+              </div>
+              <div class="ui-pill">Feito com carinho</div>
+            </div>
+          </div>
+          <span class="chip chip-a">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#C4B5FD" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Android sob medida
+          </span>
+          <span class="chip chip-b">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Privacidade respeitada
+          </span>
+          <span class="chip chip-c">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
+            Design com coração
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quem somos -->
+    <section id="quem-somos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-tag">Quem somos</p>
+          <h2>Uma empresa pequena no tamanho, grande no cuidado.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>A <strong>HenLu Software</strong> nasceu do desejo de criar aplicativos Android do nosso jeito: com calma, com capricho e com respeito por quem vai usar.</p>
+            <p>Aqui, cada projeto é tratado como único. A gente escuta a ideia, desenha a experiência, testa, ajusta e só considera pronto quando o aplicativo fica <strong>bonito, simples e confiável</strong> — daquele jeito que dá gosto de abrir todo dia.</p>
+            <p>Acreditamos que tecnologia de qualidade é tecnologia que protege. Por isso, <strong>privacidade e segurança</strong> fazem parte de cada etapa do desenvolvimento, desde o primeiro momento — nunca são uma solução de última hora.</p>
+          </div>
+          <figure class="quote-card reveal" style="margin:0">
+            <blockquote>“A gente não cria só aplicativos. A gente cria ferramentas que cuidam de quem usa.”</blockquote>
+            <figcaption>— HenLu Software</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- O que fazemos -->
+    <section id="o-que-fazemos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-tag">O que fazemos</p>
+          <h2>Do primeiro desenho ao aplicativo pronto.</h2>
+          <p>Trabalhamos com criação de aplicativos Android sob medida. Nossos projetos em desenvolvimento ficam guardadinhos, com todo o cuidado, até estarem prontos para serem mostrados ao mundo.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-num" aria-hidden="true">1</div>
+            <h3>Aplicativos Android sob medida</h3>
+            <p>Aplicativos pensados para uma necessidade de verdade, construídos do zero e ajustados até funcionarem do jeitinho certo no celular.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-num" aria-hidden="true">2</div>
+            <h3>Design de interface</h3>
+            <p>Telas bonitas, organizadas e fáceis de entender — sem elementos um por cima do outro e sem confusão para quem usa.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-num" aria-hidden="true">3</div>
+            <h3>Experiência do usuário</h3>
+            <p>Cada toque, cada caminho e cada detalhe pensados para o aplicativo ser leve, rápido e gostoso de usar no dia a dia.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-num" aria-hidden="true">4</div>
+            <h3>Cuidado e evolução</h3>
+            <p>Teste, refinamento e melhoria contínua: o aplicativo nasce, é cuidado de perto e evolui com quem usa.</p>
+          </article>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-label">Primeiro</span>
+            <h3>A gente escuta</h3>
+            <p>Entendemos a ideia, o sonho e o problema que o aplicativo precisa resolver.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-label">Depois</span>
+            <h3>A gente cria</h3>
+            <p>Desenhamos as telas e construímos o aplicativo com capricho, detalhe por detalhe.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-label">Por fim</span>
+            <h3>A gente refina</h3>
+            <p>Testamos, corrigimos e lapidamos até ficar bonito, seguro e pronto para usar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem faz -->
+    <section id="quem-faz">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-tag">Quem faz a HenLu Software</p>
+          <h2>As pessoas por trás de cada aplicativo.</h2>
+        </div>
+        <div class="people">
+          <article class="person lilac reveal">
+            <div class="monogram" aria-hidden="true">JH</div>
+            <h3>João Henrique Avelino dos Santos</h3>
+            <p class="role">Fundador</p>
+            <p class="bio">Quem sonhou a HenLu Software e lidera a criação dos aplicativos, transformando ideias em tecnologia de verdade.</p>
+          </article>
+          <article class="person reveal">
+            <div class="monogram" aria-hidden="true">EA</div>
+            <h3>Elara Avelino dos Santos</h3>
+            <p class="role">Braço direito e coração do projeto</p>
+            <p class="bio">Quem cuida, testa, opina e coloca o coração em cada detalhe — para nenhum aplicativo sair sem carinho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compromisso -->
+    <section id="compromisso">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-tag">Nosso compromisso</p>
+          <h2>Segurança e privacidade, sem complicação.</h2>
+        </div>
+        <div class="pledges">
+          <article class="pledge reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#C4B5FD" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Privacidade respeitada</h3>
+            <p>Nada de coletar dados sem necessidade. O que é seu, continua sendo seu.</p>
+          </article>
+          <article class="pledge reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="#C4B5FD" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="#A78BFA" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.6" fill="#C4B5FD"/></svg>
+            </div>
+            <h3>Projetos protegidos</h3>
+            <p>O que ainda está em desenvolvimento fica guardado com cuidado até estar pronto.</p>
+          </article>
+          <article class="pledge reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
+            </div>
+            <h3>Feito com coração</h3>
+            <p>Cada aplicativo carrega o nosso nome — e a gente faz questão de merecer essa confiança.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="section-tag">Contato</p>
+          <h2>Vamos conversar em breve.</h2>
+          <p>Estamos preparando tudo com calma e carinho. Os canais oficiais de contato da HenLu Software serão divulgados aqui em breve.</p>
+          <span class="soon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#A78BFA" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Canais oficiais em breve
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true" style="width:32px;height:32px;font-size:1rem;border-radius:10px">H</span>
+        HenLu Software
+      </span>
+      <p>© <span id="year">2026</span> HenLu Software · Aplicativos Android com carinho e qualidade.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Ano atual (texto seguro, sem HTML dinâmico)
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Menu do celular
+      var btn = document.getElementById("menuBtn");
+      var links = document.getElementById("navLinks");
+      if (btn && links) {
+        btn.addEventListener("click", function () {
+          var open = links.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+          btn.textContent = open ? "✕" : "☰";
+        });
+        links.addEventListener("click", function (event) {
+          if (event.target && event.target.tagName === "A") {
+            links.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Abrir menu");
+            btn.textContent = "☰";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
