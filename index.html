@@ -278,7 +278,12 @@
       .people{grid-template-columns:1fr}
     }
     @media (max-width:720px){
-      .menu-btn{display:grid;place-items:center}
+      /* Botão de menu encostado no canto direito, espelhado com o logo:
+         sem o gap e com o botão por último, ele não fica puxado pro meio
+         pelo <nav> (que no celular fica sem largura, com os links ocultos). */
+      .nav{gap:0}
+      .nav nav{order:2}
+      .menu-btn{display:grid;place-items:center;order:3;margin-left:auto;flex:0 0 auto}
       .nav-links{
         display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
         padding:12px 20px 18px;background:rgba(16,19,28,.97);border-bottom:1px solid var(--line);
