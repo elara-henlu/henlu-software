@@ -3,567 +3,571 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="description" content="HenLu Software — criação de aplicativos Android com carinho, qualidade e respeito à privacidade." />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="description" content="HenLu Software — aplicativos Android pensados com cuidado, design e respeito à privacidade." />
   <meta name="referrer" content="no-referrer" />
-  <!--
-    Segurança por desenho: página 100% estática.
-    Sem login, sem cadastro, sem formulários, sem coleta de dados,
-    sem trackers e sem recursos de terceiros. A CSP abaixo bloqueia
-    qualquer carregamento externo, objetos incorporados e envio de formulários.
-
-    Auditoria de segurança rigorosa em 12/12/2026, antes de ir ao ar
-    (teste controlado de ataque): nenhum vetor encontrado.
-    Verificado: sem eval/Function, sem innerHTML/document.write, sem
-    manipuladores inline (on*=), sem URLs javascript:, sem fetch/XHR/
-    WebSocket/sendBeacon, sem localStorage/sessionStorage/cookies/
-    IndexedDB, sem formulários/campos/iframes/objetos, sem leitura de
-    parâmetros da URL, sem links externos (só âncoras internas) e sem
-    nenhuma requisição de rede. O único script só usa textContent
-    (ano atual e abrir/fechar o menu do celular).
-    Reforço aplicado nesta auditoria: cada diretiva da CSP fechada
-    explicitamente (connect/frame/worker/manifest/media em 'none' e
-    font-src em 'none', pois não há fontes externas), sem depender
-    apenas do default-src. 'unsafe-inline' permanece só para o único
-    bloco de estilo e o único script embutidos desta página; como não
-    existe nenhum ponto de injeção, não há como um invasor explorá-lo.
-  -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <link rel="icon" href="data:," />
-  <title>HenLu Software — Aplicativos Android com carinho e qualidade</title>
+  <title>HenLu Software — Ideias que ganham vida</title>
   <style>
-    :root{
-      --bg:#10131C;
-      --bg-2:#0C0F16;
-      --surface:#252B3A;
-      --surface-2:#2D3448;
-      --line:rgba(196,181,253,.14);
-      --text:#FFFFFF;
-      --muted:#C6CBD9;
-      --soft:#98A1B5;
-      --accent:#8B5CF6;
-      --accent-2:#C4B5FD;
-      --lilac:#A78BFA;
-      --lilac-2:#E9E4FF;
-      --radius:22px;
-      --max:1120px;
+    :root {
+      color-scheme: dark;
+      --bg: #09090f;
+      --bg-soft: #0e0d17;
+      --panel: #13121d;
+      --panel-2: #191727;
+      --line: rgba(222, 214, 255, .12);
+      --line-strong: rgba(222, 214, 255, .21);
+      --text: #f7f5ff;
+      --muted: #b3afc4;
+      --subtle: #9d98b0;
+      --violet: #9a70ff;
+      --violet-2: #c3aaff;
+      --pink: #ed8bd8;
+      --mint: #a9f4dc;
+      --radius: 26px;
+      --max: 1180px;
+      --ease: cubic-bezier(.2,.75,.25,1);
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--text);
       background:
-        radial-gradient(900px 520px at 85% -5%, rgba(139,92,246,.20), transparent 60%),
-        radial-gradient(760px 480px at -10% 22%, rgba(167,139,250,.13), transparent 58%),
-        linear-gradient(180deg,var(--bg),var(--bg-2) 45%,var(--bg));
-      color:var(--text);
-      font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      line-height:1.65;
-      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-      overflow-x:hidden;
+        radial-gradient(ellipse at 75% 0%, rgba(119, 70, 218, .15), transparent 34rem),
+        radial-gradient(ellipse at 0% 44%, rgba(108, 64, 166, .09), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    a{color:inherit}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:10px}
-    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
-
-    /* Navegação */
-    header{
-      position:sticky;top:0;z-index:50;
-      background:rgba(16,19,28,.86);
-      backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--line);
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      opacity: .22;
+      background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 74px 74px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.01em;min-height:44px}
-    .brand-mark{
-      width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
-      background:linear-gradient(145deg,var(--accent),#6D28D9 55%,var(--lilac));
-      color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;font-weight:700;
-      box-shadow:0 10px 28px rgba(139,92,246,.28);
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { color: #100c1a; background: #c3aaff; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--violet-2); font-size: .73rem; font-weight: 800;
+      letter-spacing: .19em; text-transform: uppercase;
     }
-    .brand small{display:block;font-weight:600;color:var(--accent-2);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.2}
-    .brand-name{line-height:1.15;font-size:1.02rem}
-    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
-    .nav-links a{
-      display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:999px;
-      text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;
+    .eyebrow::before { width: 22px; height: 1px; content: ""; background: currentColor; opacity: .8; }
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, #fff 3%, #d8c8ff 42%, #a678ff 72%, #f1a8de 100%);
+      -webkit-background-clip: text; background-clip: text;
     }
-    .nav-links a:hover{color:var(--text);background:rgba(196,181,253,.10)}
-    .menu-btn{
-      display:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;
-      background:var(--surface);color:var(--text);font-size:1.25rem;cursor:pointer;
+    .muted { color: var(--muted); }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(222,214,255,.08);
+      background: rgba(9, 9, 15, .76);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
     }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; }
+    .brand-symbol {
+      position: relative; display: grid; place-items: center; width: 42px; height: 42px;
+      border: 1px solid rgba(207,185,255,.35); border-radius: 14px;
+      color: white; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(145deg, rgba(157,112,255,.9), rgba(94,51,162,.8));
+      box-shadow: 0 8px 32px rgba(126,78,218,.28), inset 0 1px rgba(255,255,255,.3);
+    }
+    .brand-symbol::after { position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; content: ""; }
+    .brand-copy { display: grid; line-height: 1.12; }
+    .brand-copy strong { font-size: 1rem; letter-spacing: -.035em; }
+    .brand-copy small { margin-top: 5px; color: var(--subtle); font-size: .62rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 6px; }
+    .nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; text-decoration: none; color: #b9b4c9; font-size: .87rem; font-weight: 650; transition: color .25s, background .25s; }
+    .nav a:hover, .nav a:focus-visible { color: white; background: rgba(255,255,255,.07); }
+    .nav .nav-cta { margin-left: 8px; padding-inline: 19px; color: #130e1e; background: linear-gradient(110deg, #d7c3ff, #a983ff); box-shadow: 0 8px 28px rgba(151,104,255,.2); }
+    .nav .nav-cta:hover { color: #130e1e; background: #e6d9ff; }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 14px; color: white; background: #171522; cursor: pointer; }
+    .scroll-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--violet), var(--pink)); box-shadow: 0 0 14px var(--violet); }
 
     /* Hero */
-    .hero{padding:72px 0 64px}
-    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
-    .kicker{
-      display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(167,139,250,.35);
-      border-radius:999px;color:var(--lilac-2);background:rgba(167,139,250,.08);font-size:.86rem;font-weight:700;
-    }
-    .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(139,92,246,.16)}
-    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.12;margin:0}
-    h1{font-size:clamp(2.45rem,6vw,4.35rem);margin-top:22px;letter-spacing:-.01em}
-    h1 .grad{
-      background:linear-gradient(92deg,var(--accent-2),var(--accent) 45%,var(--lilac));
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-    }
-    .lead{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--muted);max-width:36rem;margin:22px 0 0}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;
-      border-radius:999px;text-decoration:none;font-weight:800;border:1px solid transparent;
-    }
-    .btn-primary{background:linear-gradient(92deg,var(--accent),#6D28D9);color:#fff;box-shadow:0 14px 34px rgba(139,92,246,.30)}
-    .btn-primary:hover{filter:brightness(1.07)}
-    .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-    .btn-ghost:hover{border-color:rgba(196,181,253,.45)}
-    .hero-note{margin-top:20px;color:var(--soft);font-size:.94rem;display:flex;gap:9px;align-items:flex-start}
-    .hero-note svg{flex:0 0 auto;margin-top:3px}
+    .hero { position: relative; min-height: 720px; display: grid; align-items: center; padding: 86px 0 92px; isolation: isolate; }
+    .hero::before { position: absolute; z-index: -1; top: 4%; right: -12%; width: min(760px, 70vw); aspect-ratio: 1; border-radius: 50%; content: ""; background: radial-gradient(circle, rgba(136,89,241,.17), rgba(136,89,241,.06) 42%, transparent 69%); filter: blur(4px); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 42px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { padding: 8px 13px; border: 1px solid rgba(191,160,255,.24); border-radius: 999px; background: rgba(150,105,255,.08); box-shadow: inset 0 1px rgba(255,255,255,.05); }
+    .hero-kicker .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(169,244,220,.09), 0 0 16px rgba(169,244,220,.8); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin: 24px 0 22px; font-size: clamp(3.15rem, 6.7vw, 6.25rem); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    .hero-copy > p { max-width: 560px; margin-bottom: 0; color: #bdb8ce; font-size: clamp(1.03rem, 1.55vw, 1.2rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { position: relative; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 0 23px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 800; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, background .25s; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: #130d20; background: linear-gradient(110deg, #e0d0ff, #a77dff); box-shadow: 0 12px 34px rgba(144,95,240,.25), inset 0 1px rgba(255,255,255,.7); }
+    .button-primary:hover { box-shadow: 0 18px 42px rgba(144,95,240,.36), inset 0 1px rgba(255,255,255,.7); }
+    .button-secondary { border-color: var(--line-strong); color: white; background: rgba(255,255,255,.035); }
+    .button-secondary:hover { border-color: rgba(195,170,255,.55); background: rgba(175,143,255,.08); }
+    .button svg { width: 16px; height: 16px; }
+    .hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: #858096; font-size: .8rem; }
+    .hero-footnote svg { flex: 0 0 auto; color: var(--mint); }
 
-    /* Ilustração abstrata de celular (sem pessoas, só formas) */
-    .phone-stage{position:relative;display:grid;place-items:center;min-height:520px}
-    .phone-stage::before{
-      content:"";position:absolute;width:min(430px,88vw);aspect-ratio:1;border-radius:50%;
-      background:radial-gradient(circle,rgba(139,92,246,.26),rgba(167,139,250,.10) 55%,transparent 70%);
+    .visual-wrap { position: relative; min-height: 540px; display: grid; place-items: center; perspective: 1200px; }
+    .visual-halo { position: absolute; width: min(500px, 95%); aspect-ratio: 1; border: 1px solid rgba(183,151,255,.13); border-radius: 50%; box-shadow: 0 0 100px rgba(132,82,230,.11), inset 0 0 80px rgba(132,82,230,.06); animation: halo 9s ease-in-out infinite alternate; }
+    .visual-halo::before, .visual-halo::after { position: absolute; content: ""; border: 1px solid rgba(183,151,255,.12); border-radius: 50%; inset: 9%; }
+    .visual-halo::after { inset: 20%; border-style: dashed; opacity: .5; }
+    .orbit { position: absolute; width: min(570px, 108%); aspect-ratio: 1; border: 1px solid rgba(206,186,255,.15); border-radius: 50%; transform: rotateX(66deg) rotateZ(-24deg); }
+    .orbit::before { position: absolute; top: 13%; left: 14%; width: 9px; height: 9px; border-radius: 50%; background: #e7caff; box-shadow: 0 0 20px 6px rgba(196,160,255,.5); content: ""; }
+    .orbit-two { width: min(620px, 116%); transform: rotateX(66deg) rotateZ(38deg); opacity: .45; }
+    .device {
+      position: relative; z-index: 2; width: min(330px, 70vw); min-height: 440px; padding: 13px;
+      border: 1px solid rgba(226,213,255,.35); border-radius: 38px;
+      background: linear-gradient(140deg, rgba(255,255,255,.25), rgba(255,255,255,.025) 23%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.16));
+      box-shadow: 0 40px 100px rgba(0,0,0,.52), 0 0 70px rgba(135,83,235,.22), inset 0 1px rgba(255,255,255,.35);
+      transform: rotateY(-11deg) rotateX(5deg) rotateZ(-5deg); transform-style: preserve-3d;
+      animation: device-float 7s ease-in-out infinite;
     }
-    .phone{
-      position:relative;width:min(285px,76vw);aspect-ratio:9/18.6;border-radius:42px;padding:13px;
-      background:linear-gradient(160deg,#333B52,#141824 60%);
-      border:1px solid rgba(196,181,253,.28);
-      box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);
-      transform:rotate(-3deg);
-    }
-    .screen{
-      height:100%;border-radius:32px;overflow:hidden;padding:24px 20px;
-      background:
-        radial-gradient(220px 180px at 85% 0%,rgba(139,92,246,.38),transparent 65%),
-        radial-gradient(200px 200px at 0% 88%,rgba(167,139,250,.26),transparent 65%),
-        linear-gradient(180deg,#1D2233,#0C0F16);
-      display:flex;flex-direction:column;gap:15px;
-    }
-    .notch{width:84px;height:7px;border-radius:99px;background:rgba(0,0,0,.55);margin:0 auto 4px}
-    .screen-brand{font-family:Georgia,serif;font-size:1.28rem;font-weight:700;text-align:center}
-    .screen-brand span{color:var(--accent-2)}
-    .screen-sub{text-align:center;color:var(--muted);font-size:.78rem;margin-top:-9px}
-    .heart{
-      width:76px;height:76px;margin:8px auto 2px;border-radius:24px;display:grid;place-items:center;
-      background:linear-gradient(145deg,rgba(139,92,246,.28),rgba(167,139,250,.18));
-      border:1px solid rgba(196,181,253,.35);
-    }
-    .ui-card{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:16px;padding:13px 14px}
-    .ui-line{height:9px;border-radius:99px;background:rgba(255,255,255,.30)}
-    .ui-line.short{width:58%;margin-top:9px;background:rgba(196,181,253,.45)}
-    .ui-line.lilac{width:76%;background:rgba(167,139,250,.55)}
-    .ui-row{display:flex;gap:10px}
-    .ui-dot{width:34px;height:34px;border-radius:11px;flex:0 0 auto}
-    .ui-dot.accent{background:linear-gradient(145deg,var(--accent),#6D28D9)}
-    .ui-dot.lilac{background:linear-gradient(145deg,var(--lilac),#7C3AED)}
-    .ui-pill{
-      margin-top:auto;text-align:center;padding:12px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff;
-      background:linear-gradient(92deg,var(--accent),#6D28D9);
-    }
-    .chip{
-      position:absolute;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;
-      background:rgba(37,43,58,.92);border:1px solid var(--line);font-weight:700;font-size:.9rem;
-      box-shadow:0 16px 38px rgba(0,0,0,.4);white-space:nowrap;
-    }
-    .chip svg{flex:0 0 auto}
-    .chip-a{top:14px;left:0}
-    .chip-b{bottom:128px;right:0}
-    .chip-c{bottom:0;left:18px}
+    .device-screen { position: relative; min-height: 414px; overflow: hidden; padding: 22px 19px; border: 1px solid rgba(255,255,255,.08); border-radius: 27px; background: radial-gradient(180px 150px at 92% 3%, rgba(176,129,255,.25), transparent 75%), linear-gradient(155deg, #211b34, #11101a 65%); }
+    .device-screen::before { position: absolute; inset: 0; content: ""; opacity: .15; background: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to bottom,black,transparent 80%); }
+    .device-top { position: relative; display: flex; align-items: center; justify-content: space-between; color: #aaa1bc; font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .device-status { display: flex; gap: 4px; align-items: center; }
+    .device-status i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .app-heading { position: relative; margin: 34px 0 18px; }
+    .app-heading small { display: block; color: #aaa1bc; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+    .app-heading strong { display: block; margin-top: 5px; font-size: 1.55rem; letter-spacing: -.055em; }
+    .app-heading strong span { color: #c2a6ff; }
+    .app-feature { position: relative; min-height: 142px; overflow: hidden; padding: 17px; border: 1px solid rgba(205,181,255,.22); border-radius: 19px; background: linear-gradient(130deg, rgba(151,109,255,.23), rgba(255,255,255,.035)); }
+    .app-feature::after { position: absolute; right: -20px; bottom: -56px; width: 160px; height: 160px; border: 1px solid rgba(220,203,255,.23); border-radius: 42px; transform: rotate(35deg); content: ""; box-shadow: 0 0 0 18px rgba(220,203,255,.025), 0 0 0 38px rgba(220,203,255,.02); }
+    .feature-label { display: inline-flex; align-items: center; gap: 6px; color: #d9caff; font-size: .63rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .feature-label::before { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); content: ""; }
+    .app-feature h3 { position: relative; z-index: 1; max-width: 190px; margin: 12px 0 5px; font-size: 1.1rem; line-height: 1.15; letter-spacing: -.04em; }
+    .app-feature p { position: relative; z-index: 1; margin: 0; color: #b9b0cb; font-size: .68rem; }
+    .app-list { position: relative; display: grid; gap: 10px; margin-top: 13px; }
+    .app-row { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border: 1px solid rgba(255,255,255,.075); border-radius: 13px; background: rgba(255,255,255,.035); }
+    .app-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; color: #e6d9ff; background: rgba(160,119,255,.19); }
+    .app-icon svg { width: 14px; height: 14px; }
+    .app-row-text { flex: 1; display: grid; line-height: 1.25; }
+    .app-row-text b { font-size: .68rem; }
+    .app-row-text small { margin-top: 4px; color: #89829b; font-size: .57rem; }
+    .app-arrow { color: #c7afff; font-size: .9rem; }
+    .app-bottom { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.1); color: #8e879f; font-size: .58rem; }
+    .app-bottom b { color: #d9caff; font-weight: 700; }
+    .float-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid rgba(220,205,255,.2); border-radius: 17px; background: rgba(25,22,37,.82); box-shadow: 0 20px 50px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.08); backdrop-filter: blur(18px); animation: card-float 6s ease-in-out infinite; }
+    .float-card.one { top: 75px; left: -6px; }
+    .float-card.two { right: -2px; bottom: 105px; animation-delay: -2.5s; }
+    .float-icon { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(190,164,255,.18); border-radius: 12px; color: #d9c7ff; background: rgba(154,112,255,.14); }
+    .float-icon svg { width: 18px; height: 18px; }
+    .float-card span:last-child { display: grid; line-height: 1.25; }
+    .float-card b { font-size: .73rem; }
+    .float-card small { margin-top: 4px; color: #928ba3; font-size: .61rem; }
+    .scroll-cue { position: absolute; bottom: 25px; left: 50%; display: flex; align-items: center; gap: 10px; transform: translateX(-50%); color: #79738b; font-size: .68rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .scroll-cue span { width: 18px; height: 27px; display: grid; place-items: start center; padding-top: 5px; border: 1px solid rgba(203,184,255,.35); border-radius: 99px; }
+    .scroll-cue span::after { width: 3px; height: 5px; border-radius: 9px; background: #cbb8ff; content: ""; animation: scroll-dot 1.6s ease-in-out infinite; }
 
-    /* Seções */
-    section{padding:74px 0;scroll-margin-top:76px}
-    .hero{scroll-margin-top:76px}
-    section + section{border-top:1px solid rgba(196,181,253,.07)}
-    .section-head{max-width:44rem;margin-bottom:40px}
-    .section-tag{color:var(--accent-2);font-weight:800;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
-    h2{font-size:clamp(1.9rem,4vw,2.7rem)}
-    .section-head p{color:var(--muted);margin:16px 0 0;font-size:1.05rem}
+    /* Intro ribbon */
+    .ribbon { overflow: hidden; border-top: 1px solid rgba(222,214,255,.09); border-bottom: 1px solid rgba(222,214,255,.09); background: rgba(255,255,255,.018); }
+    .ribbon-track { width: max-content; display: flex; align-items: center; padding: 19px 0; animation: marquee 32s linear infinite; will-change: transform; }
+    .ribbon-item { display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #a7a0b8; font-size: .72rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; }
+    .ribbon-item i { width: 6px; height: 6px; border-radius: 50%; background: var(--violet-2); box-shadow: 0 0 12px rgba(195,170,255,.7); }
 
-    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
-    .about-grid p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
-    .about-grid p strong{color:var(--text)}
-    .quote-card{
-      border:1px solid rgba(167,139,250,.30);border-radius:var(--radius);padding:30px;
-      background:linear-gradient(155deg,rgba(167,139,250,.10),rgba(139,92,246,.07) 60%,rgba(255,255,255,.02));
-    }
-    .quote-card blockquote{
-      margin:0;font-family:Georgia,serif;font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.4;font-style:italic;
-    }
-    .quote-card figcaption{margin-top:18px;color:var(--accent-2);font-weight:700}
+    /* Shared sections */
+    section { position: relative; padding: 118px 0; }
+    .section-head { max-width: 720px; margin-bottom: 54px; }
+    .section-head h2 { margin: 17px 0 17px; font-size: clamp(2.35rem, 4.8vw, 4.35rem); line-height: 1.03; letter-spacing: -.065em; font-weight: 740; }
+    .section-head p { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: stretch; gap: 22px; }
+    .about-main { padding: 38px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
+    .about-main p { color: #b9b4c7; font-size: .98rem; line-height: 1.9; }
+    .about-main p:last-child { margin-bottom: 0; }
+    .about-main strong { color: #f3edff; font-weight: 750; }
+    .manifesto { position: relative; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 38px; border: 1px solid rgba(186,157,255,.23); border-radius: var(--radius); background: radial-gradient(ellipse at 100% 0%, rgba(159,111,255,.19), transparent 58%), linear-gradient(145deg, #1b1729, #100f18); }
+    .manifesto::after { position: absolute; right: -82px; bottom: -118px; width: 320px; height: 320px; border: 1px solid rgba(197,171,255,.15); border-radius: 50%; box-shadow: 0 0 0 25px rgba(197,171,255,.025), 0 0 0 55px rgba(197,171,255,.02); content: ""; }
+    .quote-mark { color: #c3aaff; font-family: Georgia, serif; font-size: 5.5rem; line-height: .8; }
+    .manifesto blockquote { position: relative; z-index: 1; max-width: 520px; margin: 35px 0 32px; font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.3; letter-spacing: -.035em; }
+    .manifesto figcaption { position: relative; z-index: 1; color: #c3aaff; font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 
-    /* Serviços em linhas numeradas */
-    .services{border-top:1px solid var(--line)}
-    .service{
-      display:grid;grid-template-columns:74px 1fr 1.15fr;gap:26px;align-items:start;
-      padding:30px 6px;border-bottom:1px solid var(--line);
-    }
-    .service-num{
-      font-family:Georgia,serif;font-size:1.5rem;color:var(--lilac);
-      width:56px;height:56px;border:1px solid rgba(167,139,250,.35);border-radius:50%;
-      display:grid;place-items:center;background:rgba(167,139,250,.06);
-    }
-    .service h3{margin:6px 0 0;font-size:1.28rem;line-height:1.3}
-    .service p{margin:6px 0 0;color:var(--muted)}
+    /* Services */
+    .services-section { background: linear-gradient(180deg, transparent, rgba(25,20,39,.4) 22%, rgba(25,20,39,.4) 82%, transparent); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .service-card { position: relative; min-height: 250px; overflow: hidden; padding: 30px; border: 1px solid var(--line); border-radius: 23px; background: linear-gradient(145deg, rgba(255,255,255,.048), rgba(255,255,255,.012)); transition: transform .35s var(--ease), border-color .35s, background .35s; }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(190,160,255,.34); background: linear-gradient(145deg, rgba(143,104,226,.12), rgba(255,255,255,.018)); }
+    .service-card::after { position: absolute; right: -45px; bottom: -65px; width: 180px; height: 180px; border: 1px solid rgba(190,160,255,.1); border-radius: 50%; box-shadow: 0 0 0 18px rgba(190,160,255,.025), 0 0 0 38px rgba(190,160,255,.018); content: ""; transition: transform .6s var(--ease); }
+    .service-card:hover::after { transform: scale(1.2); }
+    .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .service-icon { width: 49px; height: 49px; display: grid; place-items: center; border: 1px solid rgba(195,170,255,.22); border-radius: 15px; color: #d5c4ff; background: rgba(154,112,255,.12); }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-index { color: #9d98b0; font-family: Georgia, serif; font-size: 1.1rem; }
+    .service-card h3 { margin: 0 0 10px; font-size: 1.23rem; letter-spacing: -.035em; }
+    .service-card p { position: relative; z-index: 1; max-width: 480px; margin: 0; color: #aaa4ba; font-size: .91rem; line-height: 1.75; }
 
-    /* Processo */
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-    .step{
-      border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface);
-    }
-    .step .step-label{color:var(--lilac);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
-    .step h3{margin:10px 0 8px;font-size:1.18rem}
-    .step p{margin:0;color:var(--muted);font-size:.98rem}
+    /* Process */
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; counter-reset: steps; }
+    .process-card { position: relative; padding: 28px 26px 30px; border-top: 1px solid rgba(195,170,255,.38); background: linear-gradient(180deg, rgba(153,112,255,.07), transparent 72%); }
+    .process-card::before { counter-increment: steps; content: "0" counter(steps); display: block; margin-bottom: 35px; color: #c3aaff; font-family: Georgia,serif; font-size: 2.2rem; }
+    .process-card h3 { margin: 0 0 9px; font-size: 1.16rem; letter-spacing: -.025em; }
+    .process-card p { margin: 0; color: #a8a2b7; font-size: .9rem; line-height: 1.75; }
 
-    /* Pessoas */
-    .people{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    .person{
-      border:1px solid var(--line);border-radius:26px;padding:34px 30px;background:var(--surface);
-      position:relative;overflow:hidden;
-    }
-    .person::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--accent),var(--lilac))}
-    .monogram{
-      width:72px;height:72px;border-radius:22px;display:grid;place-items:center;
-      font-family:Georgia,serif;font-size:1.55rem;font-weight:700;color:#fff;
-      background:linear-gradient(145deg,var(--accent),#6D28D9 60%,#3F2D73);
-      box-shadow:0 14px 32px rgba(139,92,246,.25);
-    }
-    .person.lilac .monogram{background:linear-gradient(145deg,var(--lilac),#7C5CD6 60%,#4C3A8A);box-shadow:0 14px 32px rgba(167,139,250,.22)}
-    .person h3{margin:22px 0 6px;font-size:1.38rem;line-height:1.3}
-    .person .role{margin:0;color:var(--accent-2);font-weight:800}
-    .person.lilac .role{color:var(--lilac-2)}
-    .person .bio{margin:16px 0 0;color:var(--muted)}
+    /* People */
+    .people-section { border-top: 1px solid rgba(222,214,255,.07); border-bottom: 1px solid rgba(222,214,255,.07); background: radial-gradient(ellipse at 50% 50%, rgba(102,66,162,.1), transparent 60%); }
+    .people-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .person-card { position: relative; display: block; min-height: 190px; padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.028); transition: transform .3s var(--ease), border-color .3s; }
+    .person-card:hover { transform: translateY(-4px); border-color: rgba(190,160,255,.32); }
+    .person-card h3 { margin: 4px 0 5px; font-size: 1.12rem; line-height: 1.35; letter-spacing: -.025em; }
+    .person-role { margin: 0 0 13px; color: #c6aaff; font-size: .73rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .person-card p:last-child { margin: 0; color: #aaa4b8; font-size: .86rem; line-height: 1.7; }
 
-    /* Segurança / compromisso */
-    .pledges{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .pledge{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.025)}
-    .pledge .icon{
-      width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
-      background:rgba(139,92,246,.12);border:1px solid rgba(196,181,253,.28);
-    }
-    .pledge h3{margin:0 0 8px;font-size:1.12rem}
-    .pledge p{margin:0;color:var(--muted);font-size:.98rem}
+    /* Values */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .value-card { padding: 27px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.022); }
+    .value-icon { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 14px; color: #d3c0ff; background: rgba(155,112,255,.12); }
+    .value-icon svg { width: 21px; height: 21px; }
+    .value-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .value-card p { margin: 0; color: #a8a2b5; font-size: .87rem; line-height: 1.75; }
 
-    /* Contato */
-    .contact-card{
-      text-align:center;border:1px solid rgba(196,181,253,.30);border-radius:30px;
-      padding:clamp(36px,6vw,60px) clamp(22px,6vw,64px);
-      background:
-        radial-gradient(520px 260px at 50% -10%,rgba(139,92,246,.22),transparent 65%),
-        linear-gradient(180deg,var(--surface-2),var(--surface));
-    }
-    .contact-card h2{margin-bottom:16px}
-    .contact-card p{color:var(--muted);max-width:36rem;margin:0 auto;font-size:1.05rem}
-    .soon{
-      display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:10px 20px;border-radius:999px;
-      border:1px dashed rgba(167,139,250,.55);color:var(--lilac-2);font-weight:800;background:rgba(167,139,250,.07);
-    }
+    /* Contact */
+    .contact-section { padding-top: 55px; }
+    .contact-panel { position: relative; overflow: hidden; padding: clamp(38px, 7vw, 82px); border: 1px solid rgba(200,175,255,.28); border-radius: 32px; text-align: center; background: radial-gradient(ellipse at 50% -10%, rgba(170,126,255,.28), transparent 55%), linear-gradient(145deg, #1e1930, #11101a 68%); box-shadow: 0 35px 90px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.09); }
+    .contact-panel::before, .contact-panel::after { position: absolute; width: 260px; height: 260px; border: 1px solid rgba(205,182,255,.12); border-radius: 50%; content: ""; }
+    .contact-panel::before { top: -165px; left: -90px; box-shadow: 0 0 0 25px rgba(205,182,255,.025), 0 0 0 55px rgba(205,182,255,.018); }
+    .contact-panel::after { right: -100px; bottom: -190px; box-shadow: 0 0 0 25px rgba(205,182,255,.025), 0 0 0 55px rgba(205,182,255,.018); }
+    .contact-panel > * { position: relative; z-index: 1; }
+    .contact-panel h2 { max-width: 760px; margin: 17px auto 16px; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.065em; }
+    .contact-panel p { max-width: 550px; margin: 0 auto; color: #b8b1c8; line-height: 1.8; }
+    .contact-status { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; padding: 10px 15px; border: 1px solid rgba(195,170,255,.22); border-radius: 999px; color: #d9caff; background: rgba(255,255,255,.04); font-size: .74rem; font-weight: 750; }
+    .contact-status i { width: 7px; height: 7px; border-radius: 50%; background: #d9b5ff; box-shadow: 0 0 12px #bd94ff; }
+    footer { padding: 29px 0 36px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-note { margin: 0; color: #9d98b0; font-size: .78rem; }
+    .footer-signature { display: inline-flex; align-items: center; gap: 9px; color: #bcb5cb; font-size: .8rem; font-weight: 750; }
+    .footer-signature .brand-symbol { width: 30px; height: 30px; border-radius: 10px; font-size: .95rem; }
 
-    footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--soft)}
-    .footer-row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-    .footer-brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800}
-    footer p{margin:0;font-size:.94rem}
+    /* Entrance and subtle motion */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; }
+    @keyframes device-float { 0%,100% { transform: rotateY(-11deg) rotateX(5deg) rotateZ(-5deg) translateY(0); } 50% { transform: rotateY(-8deg) rotateX(3deg) rotateZ(-3deg) translateY(-13px); } }
+    @keyframes card-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(0deg); } }
+    @keyframes halo { from { transform: scale(.96); opacity: .7; } to { transform: scale(1.04); opacity: 1; } }
+    @keyframes scroll-dot { 0%,100% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: .15; } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
 
-    /* Conteúdo sempre visível: nada depende de animação para aparecer. */
-    .reveal{opacity:1;transform:none}
-
-    @media (max-width:900px){
-      .hero-grid,.about-grid{grid-template-columns:1fr}
-      .phone-stage{min-height:500px;margin-top:8px}
-      .service{grid-template-columns:60px 1fr}
-      .service p{grid-column:2}
-      .steps,.pledges{grid-template-columns:1fr}
-      .people{grid-template-columns:1fr}
+    @media (max-width: 980px) {
+      .hero { min-height: auto; padding-top: 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+      .hero-copy { max-width: 760px; }
+      .visual-wrap { min-height: 570px; margin-top: -6px; }
+      .scroll-cue { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .manifesto { min-height: 300px; }
     }
-    @media (max-width:720px){
-      /* Botão de menu encostado no canto direito, espelhado com o logo:
-         sem o gap e com o botão por último, ele não fica puxado pro meio
-         pelo <nav> (que no celular fica sem largura, com os links ocultos). */
-      .nav{gap:0}
-      .nav nav{order:2}
-      .menu-btn{display:grid;place-items:center;order:3;margin-left:auto;flex:0 0 auto}
-      .nav-links{
-        display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
-        padding:12px 20px 18px;background:rgba(16,19,28,.97);border-bottom:1px solid var(--line);
-      }
-      .nav-links.open{display:flex}
-      .nav-links a{padding:12px 14px;font-size:1rem}
-      .hero{padding:48px 0 44px}
-      section{padding:54px 0}
-      .chip-a{left:0;top:2px}
-      .chip-b{right:0;bottom:132px}
-      .chip-c{left:4px;bottom:4px}
-      .phone-stage{min-height:480px}
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .header-inner { min-height: 70px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .menu-toggle span { font-size: 1.22rem; line-height: 1; }
+      .nav { position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none; align-items: stretch; flex-direction: column; gap: 5px; padding: 13px 17px 19px; border-bottom: 1px solid var(--line); background: rgba(11,10,17,.97); backdrop-filter: blur(20px); }
+      .nav.open { display: flex; }
+      .nav a { min-height: 47px; padding-inline: 15px; }
+      .nav .nav-cta { margin: 5px 0 0; justify-content: center; }
+      .hero { padding: 60px 0 55px; }
+      h1 { font-size: clamp(3rem, 13vw, 5rem); }
+      .hero-copy > p { font-size: 1rem; }
+      .visual-wrap { min-height: 500px; margin-top: 10px; }
+      .device { width: min(300px, 71vw); min-height: 415px; }
+      .device-screen { min-height: 389px; }
+      .float-card.one { top: 49px; left: -2px; }
+      .float-card.two { right: -2px; bottom: 72px; }
+      section { padding: 82px 0; }
+      .section-head { margin-bottom: 36px; }
+      .services-grid, .people-grid { grid-template-columns: 1fr; }
+      .process-grid, .values-grid { grid-template-columns: 1fr; gap: 10px; }
+      .process-card { padding: 24px 20px; }
+      .process-card::before { margin-bottom: 20px; }
+      .person-card { min-height: 0; }
+      .contact-section { padding-top: 25px; }
     }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      .reveal{opacity:1;transform:none;transition:none}
-      .phone{transform:none}
+    @media (max-width: 440px) {
+      .brand-copy strong { font-size: .94rem; }
+      .ribbon-track { padding: 16px 0; }
+      .ribbon-item { gap: 8px; padding: 0 11px; font-size: .66rem; letter-spacing: .13em; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button { width: 100%; }
+      .visual-wrap { min-height: 440px; }
+      .device { width: 255px; min-height: 386px; padding: 10px; border-radius: 31px; }
+      .device-screen { min-height: 364px; padding: 18px 15px; border-radius: 23px; }
+      .app-heading { margin-top: 27px; }
+      .app-feature { min-height: 126px; }
+      .float-card { gap: 8px; padding: 10px 11px; }
+      .float-icon { width: 31px; height: 31px; }
+      .float-card b { font-size: .65rem; }
+      .float-card small { font-size: .55rem; }
+      .float-card.one { top: 33px; }
+      .float-card.two { bottom: 54px; }
+      .about-main, .manifesto { padding: 27px; }
+      .service-card { min-height: 225px; padding: 25px; }
+      .person-card { padding: 25px 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      @media (max-width: 760px) {
+        .menu-toggle { display: none !important; }
+        .nav { position: static; display: flex; }
+      }
+    </style>
+  </noscript>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#inicio" aria-label="HenLu Software — voltar ao início">
-        <span class="brand-mark" aria-hidden="true">H</span>
-        <span class="brand-name">HenLu Software<small>Aplicativos Android</small></span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="HenLu Software — início">
+        <span class="brand-symbol" aria-hidden="true">H</span>
+        <span class="brand-copy"><strong>HenLu Software</strong><small>Ideias que ganham vida</small></span>
       </a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
-      <nav aria-label="Navegação principal">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#quem-somos">Quem somos</a></li>
-          <li><a href="#o-que-fazemos">O que fazemos</a></li>
-          <li><a href="#quem-faz">Quem faz</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button>
+      <nav class="nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Quem somos</a>
+        <a href="#servicos">O que fazemos</a>
+        <a href="#equipe">Quem faz</a>
+        <a class="nav-cta" href="#contato">Fale com a HenLu <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- Início -->
-    <div class="hero" id="inicio">
+    <section class="hero" id="inicio">
       <div class="wrap hero-grid">
-        <div>
-          <span class="kicker">HenLu Software</span>
-          <h1>Aplicativos Android feitos com <span class="grad">carinho, qualidade</span> e coração.</h1>
-          <p class="lead">Criamos aplicativos sob medida, bonitos de ver e gostosos de usar — pensando em cada detalhe, de cada tela ao jeitinho que o app abraça quem usa.</p>
+        <div class="hero-copy">
+          <span class="eyebrow hero-kicker"><i class="live-dot" aria-hidden="true"></i> Tecnologia feita com intenção</span>
+          <h1>Grandes ideias merecem <span class="gradient-text">uma experiência à altura.</span></h1>
+          <p>A HenLu Software transforma ideias em aplicativos Android com personalidade, cuidado em cada detalhe e respeito por quem está do outro lado da tela.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#quem-somos">Conhecer a HenLu</a>
-            <a class="btn btn-ghost" href="#o-que-fazemos">O que fazemos</a>
+            <a class="button button-primary" href="#sobre">Descubra a HenLu <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button-secondary" href="#servicos">Conheça nosso trabalho <span aria-hidden="true">↘</span></a>
           </div>
-          <p class="hero-note">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Respeito à privacidade desde o primeiro desenho: nada de coletar o que não precisa.</span>
-          </p>
+          <div class="hero-footnote">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Privacidade e cuidado fazem parte do projeto desde o começo.
+          </div>
         </div>
 
-        <div class="phone-stage" aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="notch"></div>
-              <div class="screen-brand">Hen<span>Lu</span></div>
-              <div class="screen-sub">software com coração</div>
-              <div class="heart">
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
+        <div class="visual-wrap" aria-hidden="true">
+          <div class="visual-halo" aria-hidden="true"></div><div class="orbit" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="device">
+            <div class="device-screen">
+              <div class="device-top"><span>HenLu / Studio</span><span class="device-status"><i></i> conceito digital</span></div>
+              <div class="app-heading"><small>Um novo jeito de criar</small><strong>Ideias em <span>movimento.</span></strong></div>
+              <div class="app-feature">
+                <span class="feature-label">Experiência pensada</span>
+                <h3>O próximo passo começa com uma ideia.</h3>
+                <p>Design, tecnologia e cuidado em harmonia.</p>
               </div>
-              <div class="ui-card">
-                <div class="ui-line lilac"></div>
-                <div class="ui-line short"></div>
+              <div class="app-list">
+                <div class="app-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.8" width="12" height="18.4" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="app-row-text"><b>Aplicativos Android</b><small>Feitos para pessoas de verdade</small></span><span class="app-arrow">↗</span></div>
+                <div class="app-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5 9.2 13l3.2 3.1L20 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7.5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app-row-text"><b>Design de interface</b><small>Clareza em cada detalhe</small></span><span class="app-arrow">↗</span></div>
+                <div class="app-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app-row-text"><b>Privacidade</b><small>Respeito desde o primeiro traço</small></span><span class="app-arrow">↗</span></div>
               </div>
-              <div class="ui-row">
-                <div class="ui-dot accent"></div>
-                <div class="ui-card" style="flex:1"><div class="ui-line"></div><div class="ui-line short"></div></div>
-              </div>
-              <div class="ui-row">
-                <div class="ui-dot lilac"></div>
-                <div class="ui-card" style="flex:1"><div class="ui-line"></div><div class="ui-line short"></div></div>
-              </div>
-              <div class="ui-pill">Feito com carinho</div>
+              <div class="app-bottom"><span>HENLU SOFTWARE</span><b>CRIAR · CUIDAR · EVOLUIR</b></div>
             </div>
           </div>
-          <span class="chip chip-a">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#C4B5FD" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round"/></svg>
-            Android sob medida
-          </span>
-          <span class="chip chip-b">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            Privacidade respeitada
-          </span>
-          <span class="chip chip-c">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
-            Design com coração
-          </span>
+          <div class="float-card one"><span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>Design com intenção</b><small>Cada detalhe tem um propósito</small></span></div>
+          <div class="float-card two"><span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Privacidade em foco</b><small>O cuidado vem primeiro</small></span></div>
         </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span> Continue explorando</div>
+    </section>
+
+    <div class="ribbon" aria-label="Valores da HenLu Software">
+      <div class="ribbon-track" aria-hidden="true">
+        <span class="ribbon-item"><i></i> Tecnologia com propósito</span><span class="ribbon-item"><i></i> Design que acolhe</span><span class="ribbon-item"><i></i> Android sob medida</span><span class="ribbon-item"><i></i> Privacidade respeitada</span><span class="ribbon-item"><i></i> Tecnologia com propósito</span><span class="ribbon-item"><i></i> Design que acolhe</span><span class="ribbon-item"><i></i> Android sob medida</span><span class="ribbon-item"><i></i> Privacidade respeitada</span>
       </div>
     </div>
 
-    <!-- Quem somos -->
-    <section id="quem-somos">
+    <section id="sobre">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-tag">Quem somos</p>
-          <h2>Uma empresa pequena no tamanho, grande no cuidado.</h2>
+          <span class="eyebrow">Quem somos</span>
+          <h2>Pequena nos excessos.<br><span class="gradient-text">Grande no cuidado.</span></h2>
+          <p>Acreditamos que tecnologia boa não precisa complicar. Ela precisa fazer sentido, funcionar bem e respeitar o tempo e a confiança de quem usa.</p>
         </div>
         <div class="about-grid">
-          <div class="reveal">
-            <p>A <strong>HenLu Software</strong> nasceu do desejo de criar aplicativos Android do nosso jeito: com calma, com capricho e com respeito por quem vai usar.</p>
-            <p>Aqui, cada projeto é tratado como único. A gente escuta a ideia, desenha a experiência, testa, ajusta e só considera pronto quando o aplicativo fica <strong>bonito, simples e confiável</strong> — daquele jeito que dá gosto de abrir todo dia.</p>
-            <p>Acreditamos que tecnologia de qualidade é tecnologia que protege. Por isso, <strong>privacidade e segurança</strong> fazem parte de cada etapa do desenvolvimento, desde o primeiro momento — nunca são uma solução de última hora.</p>
+          <div class="about-main reveal">
+            <p>A <strong>HenLu Software</strong> nasceu da vontade de criar aplicativos Android com um olhar mais humano. Cada projeto começa com uma ideia — e com a atenção necessária para entender o que realmente importa.</p>
+            <p>A gente escuta, planeja, desenha, constrói e ajusta. Do primeiro esboço à experiência final, cada escolha tem um motivo: deixar o aplicativo <strong>bonito, claro e gostoso de usar</strong>.</p>
+            <p>E tem algo que não fica para depois: <strong>privacidade e segurança</strong>. O cuidado com as informações faz parte das decisões desde o início, sem coletar o que não é necessário.</p>
           </div>
-          <figure class="quote-card reveal" style="margin:0">
-            <blockquote>“A gente não cria só aplicativos. A gente cria ferramentas que cuidam de quem usa.”</blockquote>
-            <figcaption>— HenLu Software</figcaption>
+          <figure class="manifesto reveal delay-1">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>A tecnologia aproxima quando é feita pensando primeiro nas pessoas.</blockquote>
+            <figcaption>O jeito HenLu de criar</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- O que fazemos -->
-    <section id="o-que-fazemos">
+    <section class="services-section" id="servicos">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-tag">O que fazemos</p>
-          <h2>Do primeiro desenho ao aplicativo pronto.</h2>
-          <p>Trabalhamos com criação de aplicativos Android sob medida. Nossos projetos em desenvolvimento ficam guardadinhos, com todo o cuidado, até estarem prontos para serem mostrados ao mundo.</p>
+          <span class="eyebrow">O que fazemos</span>
+          <h2>Do primeiro rabisco <span class="gradient-text">à tela pronta.</span></h2>
+          <p>Desenvolvemos aplicativos Android sob medida e cuidamos da experiência por inteiro: da organização das ideias aos detalhes que fazem diferença no uso diário.</p>
         </div>
-
-        <div class="services">
-          <article class="service reveal">
-            <div class="service-num" aria-hidden="true">1</div>
-            <h3>Aplicativos Android sob medida</h3>
-            <p>Aplicativos pensados para uma necessidade de verdade, construídos do zero e ajustados até funcionarem do jeitinho certo no celular.</p>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="service-index">01 / 04</span></div>
+            <h3>Aplicativos Android sob medida</h3><p>Aplicativos construídos a partir de necessidades reais, com recursos pensados para cada projeto e para as pessoas que vão usar.</p>
           </article>
-          <article class="service reveal">
-            <div class="service-num" aria-hidden="true">2</div>
-            <h3>Design de interface</h3>
-            <p>Telas bonitas, organizadas e fáceis de entender — sem elementos um por cima do outro e sem confusão para quem usa.</p>
+          <article class="service-card reveal delay-1">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 4v5" stroke="currentColor" stroke-width="1.7"/><path d="m7 15 2 2 4-4 2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-index">02 / 04</span></div>
+            <h3>Design de interface</h3><p>Telas organizadas, bonitas e intuitivas. Uma identidade visual consistente, sem excesso e sem confusão.</p>
           </article>
-          <article class="service reveal">
-            <div class="service-num" aria-hidden="true">3</div>
-            <h3>Experiência do usuário</h3>
-            <p>Cada toque, cada caminho e cada detalhe pensados para o aplicativo ser leve, rápido e gostoso de usar no dia a dia.</p>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 4v4.5h4.5M12 8v4l2.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-index">03 / 04</span></div>
+            <h3>Experiência de uso</h3><p>Caminhos simples, navegação coerente e atenção a cada toque para que o aplicativo seja fácil de entender e usar.</p>
           </article>
-          <article class="service reveal">
-            <div class="service-num" aria-hidden="true">4</div>
-            <h3>Cuidado e evolução</h3>
-            <p>Teste, refinamento e melhoria contínua: o aplicativo nasce, é cuidado de perto e evolui com quem usa.</p>
-          </article>
-        </div>
-
-        <div class="steps">
-          <article class="step reveal">
-            <span class="step-label">Primeiro</span>
-            <h3>A gente escuta</h3>
-            <p>Entendemos a ideia, o sonho e o problema que o aplicativo precisa resolver.</p>
-          </article>
-          <article class="step reveal">
-            <span class="step-label">Depois</span>
-            <h3>A gente cria</h3>
-            <p>Desenhamos as telas e construímos o aplicativo com capricho, detalhe por detalhe.</p>
-          </article>
-          <article class="step reveal">
-            <span class="step-label">Por fim</span>
-            <h3>A gente refina</h3>
-            <p>Testamos, corrigimos e lapidamos até ficar bonito, seguro e pronto para usar.</p>
+          <article class="service-card reveal delay-1">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="service-index">04 / 04</span></div>
+            <h3>Testes e evolução</h3><p>Testar, revisar, corrigir e aperfeiçoar. Um processo de cuidado contínuo para cada projeto amadurecer com qualidade.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Quem faz -->
-    <section id="quem-faz">
+    <section id="processo">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-tag">Quem faz a HenLu Software</p>
-          <h2>As pessoas por trás de cada aplicativo.</h2>
+          <span class="eyebrow">Nosso processo</span>
+          <h2>Feito com calma.<br><span class="gradient-text">Pensado em cada etapa.</span></h2>
+          <p>Um bom aplicativo não aparece pronto de uma hora para outra. Ele é construído com escuta, intenção e atenção aos detalhes.</p>
         </div>
-        <div class="people">
-          <article class="person lilac reveal">
-            <div class="monogram" aria-hidden="true">JH</div>
-            <h3>João Henrique Avelino dos Santos</h3>
-            <p class="role">Fundador</p>
-            <p class="bio">Quem sonhou a HenLu Software e lidera a criação dos aplicativos, transformando ideias em tecnologia de verdade.</p>
+        <div class="process-grid">
+          <article class="process-card reveal"><h3>A gente escuta</h3><p>Entendemos a ideia, o objetivo e o que o aplicativo precisa resolver antes de começar a construir.</p></article>
+          <article class="process-card reveal delay-1"><h3>A gente cria</h3><p>Organizamos a experiência, desenhamos as telas e transformamos o planejamento em um aplicativo.</p></article>
+          <article class="process-card reveal delay-2"><h3>A gente refina</h3><p>Testamos, ajustamos e lapidamos os detalhes para entregar uma experiência clara e bem cuidada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="people-section" id="equipe">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Quem faz a HenLu</span>
+          <h2>Por trás de cada ideia,<br><span class="gradient-text">tem gente de verdade.</span></h2>
+          <p>A HenLu é feita por pessoas que acreditam no cuidado, na criatividade e na vontade de transformar boas ideias em projetos reais.</p>
+        </div>
+        <div class="people-grid">
+          <article class="person-card reveal">
+            <div><h3>João Henrique Avelino dos Santos</h3><p class="person-role">Fundador</p><p>Sonhou a HenLu Software e lidera a criação dos aplicativos, transformando ideias em tecnologia.</p></div>
           </article>
-          <article class="person reveal">
-            <div class="monogram" aria-hidden="true">EA</div>
-            <h3>Elara Avelino dos Santos</h3>
-            <p class="role">Braço direito e coração do projeto</p>
-            <p class="bio">Quem cuida, testa, opina e coloca o coração em cada detalhe — para nenhum aplicativo sair sem carinho.</p>
+          <article class="person-card reveal delay-1">
+            <div><h3>Elara Avelino dos Santos</h3><p class="person-role">Braço direito e coração do projeto</p><p>Participa, testa, opina e acompanha cada detalhe para que os projetos tenham carinho em cada etapa.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Compromisso -->
     <section id="compromisso">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-tag">Nosso compromisso</p>
-          <h2>Segurança e privacidade, sem complicação.</h2>
+          <span class="eyebrow">Do que não abrimos mão</span>
+          <h2>Confiança não é detalhe.<br><span class="gradient-text">É parte do projeto.</span></h2>
+          <p>Mais do que uma tela bonita, queremos criar experiências que façam sentido e tratem as pessoas com respeito.</p>
         </div>
-        <div class="pledges">
-          <article class="pledge reveal">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#C4B5FD" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Privacidade respeitada</h3>
-            <p>Nada de coletar dados sem necessidade. O que é seu, continua sendo seu.</p>
-          </article>
-          <article class="pledge reveal">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="#C4B5FD" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="#A78BFA" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.6" fill="#C4B5FD"/></svg>
-            </div>
-            <h3>Projetos protegidos</h3>
-            <p>O que ainda está em desenvolvimento fica guardado com cuidado até estar pronto.</p>
-          </article>
-          <article class="pledge reveal">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#8B5CF6"/></svg>
-            </div>
-            <h3>Feito com coração</h3>
-            <p>Cada aplicativo carrega o nosso nome — e a gente faz questão de merecer essa confiança.</p>
-          </article>
+        <div class="values-grid">
+          <article class="value-card reveal"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Privacidade respeitada</h3><p>Coletar apenas o necessário e tratar informações com responsabilidade faz parte das nossas escolhas.</p></article>
+          <article class="value-card reveal delay-1"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Cuidado em cada etapa</h3><p>Planejamento, desenvolvimento e revisão com atenção ao que realmente importa em cada projeto.</p></article>
+          <article class="value-card reveal delay-2"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><h3>Feito com coração</h3><p>Cada projeto carrega o nome HenLu. Por isso, fazemos questão de colocar intenção e capricho no que criamos.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Contato -->
-    <section id="contato">
+    <section class="contact-section" id="contato">
       <div class="wrap">
-        <div class="contact-card reveal">
-          <p class="section-tag">Contato</p>
-          <h2>Vamos conversar em breve.</h2>
-          <p>Estamos preparando tudo com calma e carinho. Os canais oficiais de contato da HenLu Software serão divulgados aqui em breve.</p>
-          <span class="soon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#A78BFA" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Canais oficiais em breve
-          </span>
+        <div class="contact-panel reveal">
+          <span class="eyebrow">O próximo capítulo</span>
+          <h2>Uma boa ideia merece sair do papel.</h2>
+          <p>Estamos preparando os canais oficiais da HenLu Software para apresentar novidades e receber novos projetos. Em breve, este será o seu ponto de encontro com a gente.</p>
+          <span class="contact-status"><i aria-hidden="true"></i> Novidades em preparação</span>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-row">
-      <span class="footer-brand">
-        <span class="brand-mark" aria-hidden="true" style="width:32px;height:32px;font-size:1rem;border-radius:10px">H</span>
-        HenLu Software
-      </span>
-      <p>© <span id="year">2026</span> HenLu Software · Aplicativos Android com carinho e qualidade.</p>
+    <div class="wrap footer-inner">
+      <div class="footer-signature"><span class="brand-symbol" aria-hidden="true">H</span> HenLu Software</div>
+      <p class="footer-note">© <span id="year">2027</span> HenLu Software. Tecnologia com cuidado, do começo ao fim.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       "use strict";
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
 
-      // Ano atual (texto seguro, sem HTML dinâmico)
-      var yearEl = document.getElementById("year");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      // Menu do celular
-      var btn = document.getElementById("menuBtn");
-      var links = document.getElementById("navLinks");
-      if (btn && links) {
-        btn.addEventListener("click", function () {
-          var open = links.classList.toggle("open");
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-          btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-          btn.textContent = open ? "✕" : "☰";
+      var menuButton = document.getElementById("menuToggle");
+      var nav = document.getElementById("mainNav");
+      if (menuButton && nav) {
+        var menuIcon = menuButton.querySelector("span");
+        function setMenuIcon(isOpen) {
+          if (menuIcon) menuIcon.textContent = isOpen ? "×" : "☰";
+        }
+        menuButton.addEventListener("click", function () {
+          var isOpen = nav.classList.toggle("open");
+          menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+          setMenuIcon(isOpen);
         });
-        links.addEventListener("click", function (event) {
-          if (event.target && event.target.tagName === "A") {
-            links.classList.remove("open");
-            btn.setAttribute("aria-expanded", "false");
-            btn.setAttribute("aria-label", "Abrir menu");
-            btn.textContent = "☰";
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) {
+            nav.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menu");
+            setMenuIcon(false);
           }
         });
+      }
+
+      var progress = document.getElementById("scrollProgress");
+      function updateProgress() {
+        if (!progress) return;
+        var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        var percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progress.style.width = Math.min(100, Math.max(0, percent)) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      var revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries, currentObserver) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
       }
     })();
   </script>
